@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fady &amp; Martina — Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-top: #faf8f4;
+      --bg-bot: #ddd4c2;
+      --card: #fffdf9;
+      --gold: #a79470;
+      --gold-dark: #7d6a49;
+      --ink: #2b231b;
+      --muted: #6e6050;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      background: linear-gradient(135deg, var(--bg-top), var(--bg-bot));
+      color: var(--ink);
+      min-height: 100dvh;
+      overflow-x: hidden;
+    }
+
+    /* Slide 1: Cream Cover + Falling Petals */
+    .envelope-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: grid;
+      place-items: center;
+      padding: 24px 16px;
+      background: linear-gradient(135deg, var(--bg-top), var(--bg-bot));
+      overflow: hidden;
+      transition: opacity 0.75s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.75s ease;
+    }
+
+    .envelope-stage.opened {
+      opacity: 0;
+      transform: scale(1.04);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .petals {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .petal {
+      position: absolute;
+      top: -36px;
+      animation: petal-fall var(--dur, 18s) ease-in-out var(--delay, 0s) infinite;
+    }
+
+    @keyframes petal-fall {
+      0% {
+        transform: translate3d(0, -30px, 0) rotate(0deg);
+        opacity: 0;
+      }
+      12% { opacity: 0.9; }
+      50% {
+        transform: translate3d(var(--sway, 16px), 52vh, 0) rotate(160deg);
+      }
+      90% { opacity: 0.85; }
+      100% {
+        transform: translate3d(calc(var(--sway, 16px) * -0.6), 108vh, 0) rotate(320deg);
+        opacity: 0;
+      }
+    }
+
+    .envelope-card {
+      position: relative;
+      z-index: 2;
+      width: min(92vw, 390px);
+      background: rgba(255, 253, 249, 0.92);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(167, 148, 112, 0.45);
+      border-radius: 28px;
+      padding: 36px 26px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(68, 54, 36, 0.14);
+    }
+
+    .seal {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 14px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #cbbd9b, var(--gold));
+      color: #fff;
+      font-size: 1.5rem;
+      box-shadow: 0 10px 24px rgba(167, 148, 112, 0.35);
+    }
+
+    .kicker {
+      font-size: 0.82rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .envelope-card h2 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 2.25rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .envelope-card p {
+      font-size: 0.94rem;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 22px;
+    }
+
+    .open-btn {
+      width: 100%;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 22px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+      box-shadow: 0 12px 26px rgba(125, 106, 73, 0.28);
+      cursor: pointer;
+    }
+
+    /* Slide 2: Invitation Details */
+    .invite-wrap {
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 28px 16px;
+    }
+
+    .card {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border-radius: 28px;
+      padding: 36px 24px 30px;
+      text-align: center;
+      border: 1px solid rgba(167, 148, 112, 0.4);
+      box-shadow: 0 24px 60px rgba(68, 54, 36, 0.14);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease 0.25s, transform 0.8s ease 0.25s;
+    }
+
+    .card.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .photo-frame {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(167, 148, 112, 0.45);
+      margin-bottom: 18px;
+      background: #f4efe6;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .names {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 2.5rem;
+      font-weight: 600;
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+
+    .amp {
+      display: block;
+      color: var(--gold);
+      font-style: italic;
+      font-size: 1.5rem;
+      margin: 2px 0;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.93rem;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .details {
+      background: #f9f6f0;
+      border-radius: 18px;
+      padding: 16px 18px;
+      text-align: left;
+      display: grid;
+      gap: 10px;
+      margin-bottom: 18px;
+      font-size: 0.93rem;
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid rgba(167, 148, 112, 0.18);
+      padding-bottom: 8px;
+    }
+
+    .row:last-child { border-bottom: none; padding-bottom: 0; }
+    .row span { color: var(--muted); flex-shrink: 0; }
+    .row strong { text-align: right; }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .btn-map {
+      flex: 1 1 200px;
+      text-decoration: none;
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+      color: #fff;
+      padding: 13px 18px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .btn-audio {
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid rgba(167, 148, 112, 0.55);
+      padding: 13px 16px;
+      border-radius: 14px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .unit {
+      background: #f7f3eb;
+      border: 1px solid rgba(167, 148, 112, 0.3);
+      border-radius: 16px;
+      padding: 12px 4px;
+    }
+
+    .unit strong {
+      display: block;
+      font-size: 1.4rem;
+      color: var(--gold-dark);
+    }
+
+    .unit span {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Place a direct MP3 file named song.mp3 next to index.html (albumaty.com HTML pages cannot play directly inside <audio>) -->
+  <audio id="bgMusic" loop preload="metadata">
+    <source src="song.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Slide 1 -->
+  <section class="envelope-stage" id="envelopeStage" aria-label="Open Invitation">
+    <div class="petals" id="petals" aria-hidden="true"></div>
+
+    <div class="envelope-card">
+      <div class="seal">✝</div>
+      <div class="kicker">Wedding Invitation</div>
+      <h2>You Are Invited</h2>
+      <p>Tap to open the invitation and play the music.</p>
+      <button class="open-btn" id="openBtn" type="button">Open Invitation</button>
+    </div>
+  </section>
+
+  <!-- Slide 2 -->
+  <main class="invite-wrap">
+    <article class="card" id="inviteCard">
+      <!-- Single couple photo: replace photo.jpg with your image file or URL -->
+      <div class="photo-frame">
+        <img src="photo.jpg" alt="Fady Magdy and Martina Rizk" />
+      </div>
+
+      <div class="kicker">Blessed Crowning</div>
+      <h1 class="names">
+        Fady Magdy
+        <span class="amp">&amp;</span>
+        Martina Rizk
+      </h1>
+      <p class="subtitle">With the prayers of His Holiness and Grace, we joyfully invite you to share in our wedding celebration.</p>
+
+      <div class="details">
+        <div class="row"><span>Date</span><strong>12 Jan 2027</strong></div>
+        <div class="row"><span>Time</span><strong>7:00 PM</strong></div>
+        <div class="row"><span>Church</span><strong>Archangel Michael Church Sheraton</strong></div>
+      </div>
+
+      <div class="actions">
+        <a
+          class="btn-map"
+          href="https://maps.app.goo.gl/V96rkRtymKz7FhhA8"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Church Location on Map</a>
+        <button class="btn-audio" id="audioBtn" type="button">Mute</button>
+      </div>
+
+      <div class="countdown" aria-label="Countdown">
+        <div class="unit"><strong id="days">00</strong><span>Days</span></div>
+        <div class="unit"><strong id="hours">00</strong><span>Hours</span></div>
+        <div class="unit"><strong id="minutes">00</strong><span>Minutes</span></div>
+        <div class="unit"><strong id="seconds">00</strong><span>Seconds</span></div>
+      </div>
+    </article>
+  </main>
+
+  <script>
+    // 12 Jan 2027 at 7:00 PM (Egypt standard time +02:00)
+    const weddingDate = new Date("2027-01-12T19:00:00+02:00").getTime();
+    const petalsBox = document.getElementById("petals");
+    const colors = ["#a79470", "#cbbd9b", "#e4dac4", "#ffffff"];
+
+    for (let i = 0; i < 18; i++) {
+      const p = document.createElement("div");
+      p.className = "petal";
+      p.style.left = `${(i * 5.7) % 98}%`;
+      p.style.color = colors[i % colors.length];
+      p.style.fontSize = `${13 + (i % 4) * 4}px`;
+      p.style.setProperty("--dur", `${18 + (i % 6) * 2.5}s`);
+      p.style.setProperty("--delay", `${-(i * 1.9)}s`);
+      p.style.setProperty("--sway", `${(i % 2 === 0 ? 1 : -1) * (10 + (i % 4) * 5)}px`);
+      p.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor" width="1em" height="1em"><g><ellipse cx="12" cy="5" rx="2.2" ry="4.5"></ellipse><ellipse cx="12" cy="5" rx="2.2" ry="4.5" transform="rotate(60 12 12)"></ellipse><ellipse cx="12" cy="5" rx="2.2" ry="4.5" transform="rotate(120 12 12)"></ellipse><ellipse cx="12" cy="5" rx="2.2" ry="4.5" transform="rotate(180 12 12)"></ellipse><ellipse cx="12" cy="5" rx="2.2" ry="4.5" transform="rotate(240 12 12)"></ellipse><ellipse cx="12" cy="5" rx="2.2" ry="4.5" transform="rotate(300 12 12)"></ellipse></g><circle cx="12" cy="12" r="1.8" fill-opacity="0.45"></circle></svg>`;
+      petalsBox.appendChild(p);
+    }
+
+    const envelopeStage = document.getElementById("envelopeStage");
+    const inviteCard = document.getElementById("inviteCard");
+    const openBtn = document.getElementById("openBtn");
+    const bgMusic = document.getElementById("bgMusic");
+    const audioBtn = document.getElementById("audioBtn");
+
+    openBtn.addEventListener("click", async () => {
+      envelopeStage.classList.add("opened");
+      inviteCard.classList.add("show");
+      try {
+        await bgMusic.play();
+        audioBtn.textContent = "Mute";
+      } catch {
+        audioBtn.textContent = "Unmute";
+      }
+    });
+
+    audioBtn.addEventListener("click", async () => {
+      if (bgMusic.paused) {
+        await bgMusic.play();
+        audioBtn.textContent = "Mute";
+      } else {
+        bgMusic.pause();
+        audioBtn.textContent = "Unmute";
+      }
+    });
+
+    function updateCountdown() {
+      const diff = Math.max(0, weddingDate - Date.now());
+      days.textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
+      hours.textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, "0");
+      minutes.textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, "0");
+      seconds.textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
